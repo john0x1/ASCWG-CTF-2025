@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  cve-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: unless-stopped
+    container_name: cve-2025-29927-lab
+    networks:
+      - cve-lab-network
+
+networks:
+  cve-lab-network:
+    driver: bridge
